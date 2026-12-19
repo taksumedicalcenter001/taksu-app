@@ -1,7 +1,7 @@
 /* Service worker Taksu. Hanya menyimpan "cangkang" aplikasi (tampilan, ikon).
    Data pasien dan semua panggilan ke server TIDAK pernah disimpan di perangkat.
    Naikkan VERSION setiap mengganti ikon atau file statis agar cache diperbarui. */
-const VERSION = 'taksu-v1';
+const VERSION = 'taksu-v2';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
 self.addEventListener('install', (e) => {
