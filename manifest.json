@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Taksu Medical & Aesthetic Center",
+  "short_name": "Taksu",
+  "description": "Reservasi, rekam medik, pembayaran, keuangan, dan karyawan Taksu Medical & Aesthetic Center.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6ef",
+  "theme_color": "#1c5b12",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
