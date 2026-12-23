@@ -1,7 +1,8 @@
-/* Service worker Taksu. Hanya menyimpan "cangkang" aplikasi (tampilan, ikon).
+/* Service worker Taksu Medical & Aesthetic Center. Hanya menyimpan "cangkang" aplikasi (tampilan, ikon).
    Data pasien dan semua panggilan ke server TIDAK pernah disimpan di perangkat.
-   Naikkan VERSION setiap mengganti ikon atau file statis agar cache diperbarui. */
-const VERSION = 'taksu-v2';
+   Nomor versi mengikuti VERSION aplikasi. Hanya cache milik aplikasi ini yang dihapus. */
+const PREFIX = 'taksu-';
+const VERSION = PREFIX + 'v1.1.0';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
 self.addEventListener('install', (e) => {
@@ -10,7 +11,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.indexOf(PREFIX) === 0 && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
